@@ -80,6 +80,17 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
 .top-v strong{display:block;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
 .top-v span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .top-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:12px 0}
+.doc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:var(--cds-gap-md);margin:4px 0 var(--cds-gap-lg)}
+.doc-k{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.doc-k .l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.doc-k .v{font-family:var(--font-anthropic-serif);font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.doc-k .n{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.c-ok{color:var(--color-ok)}.c-warn{color:var(--color-warn)}.c-bad{color:var(--color-bad)}
+#doc-tiendas td.t,#doc-grupo td.t{white-space:normal}
+#doc-grupo .rg-bar{width:56px;margin-right:6px}
+#doc-grupo th,#doc-grupo td{padding-left:6px;padding-right:6px}
+.doc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--cds-gap-lg)}
+@container (max-width:860px){.doc-grid{grid-template-columns:1fr}}
 .rg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-md);align-items:flex-start;margin-bottom:var(--cds-gap-sm)}
 .rg-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
 .rg-seg button{font:inherit;font-size:var(--cds-font-size-caption);background:transparent;color:var(--color-fg-muted);border:0;padding:6px 12px;cursor:pointer}
@@ -119,18 +130,58 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
 .rg-hd .rg-take{color:#d2d2d6}
 .rg-seg button[aria-pressed=true]{background:var(--brand-red);color:#fff}
 .rg [hidden]{display:none!important}
+.rg[data-view="doc"] .ryg-only{display:none!important}
+.rg:not([data-view="doc"]) .doc-only{display:none!important}
+.rg-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--cds-gap-md)}
+.rg-top.solo{grid-template-columns:1fr}
+.rg-top .doc-hd{grid-column:1/-1}
+@media (max-width:760px){.rg-top{grid-template-columns:1fr}}
+a.doc-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;row-gap:2px;text-decoration:none;cursor:pointer;transition:border-color .15s,transform .15s}
+a.doc-card:hover{border-color:var(--brand-gold);transform:translateY(-1px)}
+a.doc-card:focus-visible{outline:2px solid var(--brand-gold);outline-offset:2px}
+.doc-ico{grid-row:1/span 4;width:52px;height:52px;border-radius:10px;background:#1c1c1e;border:1px solid #333;display:grid;place-items:center;align-self:start}
+.doc-ico svg{width:30px;height:30px}
+.doc-cl{font-size:15px;font-weight:600;color:#fff}
+.doc-cv{font-family:var(--font-anthropic-serif);font-size:2.6rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.doc-cn{font-size:13px;color:#d2d2d6}
+.doc-cgo{font-size:13px;font-weight:600;color:#fff;align-self:end;margin-top:8px}
+.doc-cgo::after{content:" →"}
+.doc-hd a.back{color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-bottom:10px}
+.doc-hd a.back:hover{text-decoration:underline}
+.ok-t{color:#3dd68c}.warn-t{color:#ff9f43}.bad-t{color:#ff4d63}
+.doc-mx td{text-align:center;font-weight:600;min-width:2.6rem}
+.doc-mx th{text-align:center}
+.doc-mx th:first-child,.doc-mx td:first-child{position:sticky;left:0;background:var(--color-panel);z-index:1;text-align:left;min-width:13rem;white-space:normal;font-weight:400}
+.doc-mx td.e{color:var(--color-fg-muted);font-weight:400;opacity:.5}
+.doc-mx tr.tot td{font-weight:700;border-bottom:2px solid var(--color-border-line)}
+#doc-zonas td.m{font-weight:600}
 .an-h{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
 .rg-chart svg .bar{cursor:pointer}
 </style>
 
 
 <div class="rg" id="rg-root">
-  <header class="rg-hd">
+  <div class="rg-top" id="rg-top">
+  <header class="rg-hd ryg-only">
     <h1>Registrate y Gana en tiendas</h1>
     <p class="rg-take" id="rg-take">&nbsp;</p>
     <p class="rg-take" id="rg-upd" style="font-size:12px;opacity:.8;margin-top:4px"></p>
     <p class="rg-take" style="margin-top:10px"><a href="#c-qr" style="color:#fff;font-weight:600">Descargar el QR de tu tienda ↓</a></p>
   </header>
+  <a class="rg-hd doc-card ryg-only" id="doc-card" href="#documentos" hidden aria-label="Ver ventas con documento válido">
+    <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#FFB500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="3"/><circle cx="11" cy="15" r="3.2"/><path d="M6.5 22c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8"/><path d="M19 13h6M19 17h6M19 21h4"/></svg></span>
+    <span class="doc-cl">Ventas con documento válido</span>
+    <span class="doc-cv" id="dc-v">—</span>
+    <span class="doc-cn" id="dc-n"></span>
+    <span class="doc-cgo">Ver detalle</span>
+  </a>
+  <header class="rg-hd doc-only doc-hd">
+    <a href="#" class="back" id="doc-back">← Volver a Regístrate y Gana</a>
+    <h1>Ventas con documento válido</h1>
+    <p class="rg-take" id="doc-take">&nbsp;</p>
+    <p class="rg-take" id="doc-upd" style="font-size:12px;opacity:.8;margin-top:4px"></p>
+  </header>
+  </div>
 
   <div class="rg-filters" id="rg-filters">
     <div class="rg-f"><label for="f-mes">Mes</label><select id="f-mes"></select></div>
@@ -140,7 +191,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     <div class="rg-f"><label for="f-formato">Formato</label><select id="f-formato"></select></div>
   </div>
 
-  <div class="rg-kpis" id="rg-kpis">
+  <div class="rg-kpis ryg-only" id="rg-kpis">
     <div class="rg-card rg-kpi"><span class="l">Registros (DNI únicos)</span><span class="v" id="k-regs">—</span><span class="n" id="k-regs-n"></span></div>
     <div class="rg-card rg-kpi"><span class="l" id="k-prom-l">Promedio por día</span><span class="v" id="k-prom">—</span><span class="n" id="k-prom-n"></span></div>
     <div class="rg-card rg-kpi mt"><span class="l" id="k-meta-l">Meta del mes</span><span class="v" id="k-meta">—</span><span class="n" id="k-meta-n"></span></div>
@@ -149,7 +200,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     <div class="rg-card rg-kpi" id="kc-proy"><span class="l" id="k-proy-l">Proyección al cierre</span><span class="v" id="k-proy">—</span><span class="n" id="k-proy-n"></span></div>
   </div>
 
-  <div class="rg-grid">
+  <div class="rg-grid ryg-only">
     <section class="rg-card" id="c-diario">
       <h2>Registros por día</h2>
       <p class="rg-note" id="note-d"></p>
@@ -164,7 +215,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     </section>
   </div>
 
-  <section class="rg-card" id="c-top">
+  <section class="rg-card ryg-only" id="c-top">
     <div class="rg-head">
       <div><h2>Top 10 tiendas</h2><p class="rg-note" style="margin:2px 0 0" id="top-note"></p></div>
       <div class="rg-acts">
@@ -178,7 +229,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     <ol class="top-list" id="top-list"></ol>
   </section>
 
-  <section class="rg-card" id="c-grupo">
+  <section class="rg-card ryg-only" id="c-grupo">
     <div class="rg-head">
       <div><h2>Avance por zona y zonal</h2><p class="rg-note" style="margin:2px 0 0" id="g-note"></p></div>
       <div class="rg-seg" role="group" aria-label="Agrupar por">
@@ -189,7 +240,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     <div class="rg-tw"><table id="t-grupo"></table></div>
   </section>
 
-  <section class="rg-card" id="c-tiendas">
+  <section class="rg-card ryg-only" id="c-tiendas">
     <div class="rg-head">
       <div><h2>Tiendas</h2><p class="rg-note" style="margin:2px 0 0" id="t-note"></p></div>
       <div class="rg-acts">
@@ -212,7 +263,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     </ul>
   </section>
 
-  <section class="rg-card" id="c-dxd" hidden>
+  <section class="rg-card ryg-only" id="c-dxd" hidden>
     <div class="rg-head">
       <div><h2>Día a día por tienda</h2><p class="rg-note" style="margin:2px 0 0" id="dx-note"></p></div>
       <div class="rg-acts">
@@ -227,7 +278,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     <p class="rg-note" id="dx-leg" style="margin-top:8px"></p>
   </section>
 
-  <section class="rg-card" id="c-anio">
+  <section class="rg-card ryg-only" id="c-anio">
     <div class="rg-head">
       <div><h2>Acumulado del año</h2><p class="rg-note" id="an-note" style="margin:2px 0 0"></p></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
@@ -247,7 +298,7 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     </div>
   </section>
 
-  <section class="rg-card" id="c-matriz">
+  <section class="rg-card ryg-only" id="c-matriz">
     <div class="rg-head">
       <h2>Detalle por tienda y mes</h2>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
@@ -266,7 +317,40 @@ padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
     </div>
   </section>
 
-  <section class="rg-card" id="c-qr">
+  <div class="doc-only" style="display:flex;flex-direction:column;gap:var(--cds-gap-lg)" id="doc-world">
+    <div class="doc-kpis" id="doc-kpis" style="margin:0"></div>
+    <div class="doc-grid">
+      <section class="rg-card"><h2>Mes a mes</h2><p class="rg-note" id="doc-mnote"></p><div class="rg-chart" id="doc-mes"></div></section>
+      <section class="rg-card"><h2>Día a día del mes</h2><p class="rg-note" id="doc-dnote"></p><div class="rg-chart" id="doc-dia"></div></section>
+    </div>
+    <section class="rg-card">
+      <div class="rg-head">
+        <div><h2 id="doc-gh">Por zona</h2><p class="rg-note" style="margin:2px 0 0" id="doc-gnote"></p></div>
+        <div class="rg-seg" role="group" aria-label="Agrupar por">
+          <button type="button" id="doc-v-zona" aria-pressed="true">Zona</button>
+          <button type="button" id="doc-v-zonal" aria-pressed="false">Zonal</button>
+        </div>
+      </div>
+      <div class="rg-tw"><table id="doc-zonas"></table></div>
+    </section>
+    <section class="rg-card">
+      <div class="rg-head">
+        <div><h2>Detalle por tienda</h2><p class="rg-note" style="margin:2px 0 0" id="doc-tnote"></p></div>
+        <div class="rg-acts">
+          <div class="rg-seg" role="group" aria-label="Vista de tiendas">
+            <button type="button" id="doc-t-res" aria-pressed="true">Resumen</button>
+            <button type="button" id="doc-t-dia" aria-pressed="false">Día a día</button>
+            <button type="button" id="doc-t-mes" aria-pressed="false">Mes a mes</button>
+          </div>
+          <div class="rg-f"><label for="doc-q">Buscar tienda</label><input type="search" id="doc-q" placeholder="Código o nombre"></div>
+        </div>
+      </div>
+      <div class="rg-tw"><table id="doc-tiendas"></table></div>
+      <p class="rg-note" style="margin-top:10px">Solo ventas de tiendas físicas (canal TIENDAS COOLBOX), contadas por comprobante. <b>Válido</b>: DNI de 8 dígitos, RUC de 11, carné de extranjería o pasaporte con largo correcto. <b>Genérico</b>: documento vacío, con todos los dígitos iguales (99999999, 00000000…) o secuencias como 12345678. Verde: 90% o más · Ámbar: 75% a 89% · Rojo: menos de 75%.</p>
+    </section>
+  </div>
+
+  <section class="rg-card ryg-only" id="c-qr">
     <div class="rg-head">
       <div><h2>QR de tu tienda</h2><p class="rg-note" style="margin:2px 0 0">Elige tu tienda y descarga la pieza con su QR y los premios, lista para imprimir o compartir.</p></div>
       <div class="rg-f"><label for="f-qr">Tienda</label><select id="f-qr"><option value="">Cargando tiendas…</option></select></div>
@@ -1345,6 +1429,7 @@ function render() {
   drawTop(list); drawGroups(list); drawTiendas(list); drawAnio(); drawMatriz();
   $('#t-img').hidden = !filtroZona();
   drawDxD(S.dia ? build_mes(ctx) : list);
+  drawDocs();
 }
 
 $('#f-mes').addEventListener('change', (e) => { S.mes = e.target.value; S.dia = 0; render(); });
@@ -1511,11 +1596,239 @@ $('#qr-dl2').addEventListener('click', () => {
   descargar(c, 'qr-' + QR.cod + '.png');
 });
 
+// ---------- Ventas con documento válido (vista propia) ----------
+let DOCS = null;
+const DOC = {vista: 'zona', tvista: 'res', q: ''};
+const docK = (p) => p == null ? 'na' : p >= 0.9 ? 'ok' : p >= 0.75 ? 'warn' : 'bad';
+const enDoc = () => location.hash === '#documentos';
+function docAgg(list) {
+  const a = {v: 0, ok: 0, g: 0, st: 0, inv: 0};
+  for (const r of list) { a.v += r.v; a.ok += r.ok; a.g += r.g; a.st += r.st; a.inv += r.inv; }
+  a.p = a.v ? a.ok / a.v : null;
+  return a;
+}
+function docBar(tr, p) {
+  const c = document.createElement('td');
+  if (p == null) { c.textContent = '—'; tr.appendChild(c); return; }
+  const bar = document.createElement('span'); bar.className = 'rg-bar ' + docK(p);
+  const b = document.createElement('b'); b.style.width = Math.min(100, p * 100) + '%'; bar.appendChild(b);
+  const t = document.createElement('span'); t.className = 'c-' + docK(p); t.style.fontWeight = '600'; t.textContent = pc(p);
+  c.append(bar, t); tr.appendChild(c);
+}
+const mesC = (m) => MESES[+m.slice(5) - 1] + (m.slice(0, 4) !== S.mes.slice(0, 4) ? ' ' + m.slice(2, 4) : '');
+// Filas por mes: usa el detalle diario si existe; si no, el resumen mensual que guarda el monitor
+function docBase() {
+  const T = {};
+  for (const t of dash.data('tiendas').data) T[t.cod] = t;
+  const info = (r) => { const t = T[r.c] || {}; return Object.assign({}, r, {zona: t.zona || 'Sin asignar', zonal: t.zonal || 'Sin asignar', formato: t.formato || '', nombre: t.nombre || '(no está en el listado de tiendas)'}); };
+  const diarias = [], mensuales = [];
+  for (const r of DOCS.filas) (r.d.length === 10 ? diarias : mensuales).push(info(r));
+  const dF = diarias.filter(pasaFiltro), mF = mensuales.filter(pasaFiltro);
+  const mesesDiarios = new Set(diarias.map((r) => r.d.slice(0, 7)));
+  const porMes = dF.map((r) => Object.assign({}, r, {m: r.d.slice(0, 7)}))
+    .concat(mF.filter((r) => !mesesDiarios.has(r.d)).map((r) => Object.assign({}, r, {m: r.d})));
+  const meses = [...new Set(porMes.map((r) => r.m))].sort();
+  return {dF, porMes, meses, mesesDiarios};
+}
+function corteTxt() {
+  const c = DOCS && DOCS.actualizado ? new Date(DOCS.actualizado) : null;
+  return c && !isNaN(c) ? c.toLocaleString('es-PE', {timeZone: 'America/Lima', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}) : '';
+}
+function drawDocCard(B) {
+  const card = $('#doc-card'), top = $('#rg-top');
+  const hay = !!(DOCS && DOCS.filas && DOCS.filas.length);
+  card.hidden = !hay; top.classList.toggle('solo', !hay);
+  if (!hay) return;
+  const sel = B.porMes.filter((r) => r.m === S.mes), a = docAgg(sel);
+  const v = $('#dc-v');
+  v.className = 'doc-cv ' + (a.p == null ? '' : docK(a.p) + '-t');
+  v.textContent = a.p == null ? '—' : pc(a.p);
+  const dias = [...new Set(B.dF.filter((r) => r.d.slice(0, 7) === S.mes).map((r) => +r.d.slice(8)))].sort((x, y) => x - y);
+  $('#dc-n').textContent = a.p == null ? 'Sin datos de ' + mesLabel(S.mes)
+    : (dias.length ? 'Del ' + dias[0] + ' al ' + dias[dias.length - 1] + ' de ' + MESES_L[+S.mes.slice(5) - 1] : mesLabel(S.mes)) + ' · ' + fmt(a.v) + ' ventas, ' + fmt(a.g) + ' con genérico';
+}
+function drawDocWorld(B) {
+  const mesL = MESES_L[+S.mes.slice(5) - 1], iso = S.dia ? isoDia(S.mes, S.dia) : '';
+  const delMes = B.porMes.filter((r) => r.m === S.mes);
+  const sel = iso ? B.dF.filter((r) => r.d === iso) : delMes;
+  const diasMes = [...new Set(B.dF.filter((r) => r.d.slice(0, 7) === S.mes).map((r) => +r.d.slice(8)))].sort((x, y) => x - y);
+  const periodo = iso ? 'el ' + diaLabel(S.mes, S.dia) : (diasMes.length ? 'del 1 al ' + diasMes[diasMes.length - 1] + ' de ' + mesL : 'en ' + mesLabel(S.mes));
+  const ct = corteTxt();
+  $('#doc-upd').textContent = (ct ? 'Actualizado ' + ct + ' (hora de Lima) · ' : '') + (tituloFiltro() || 'Todas las tiendas');
+  ['#doc-kpis', '#doc-mes', '#doc-dia', '#doc-zonas', '#doc-tiendas'].forEach((id) => $(id).replaceChildren());
+  const a = docAgg(sel);
+  const pm = B.meses.filter((m) => m < S.mes).pop();
+  const aPrev = pm ? docAgg(B.porMes.filter((r) => r.m === pm)) : null;
+  // Frase de arriba
+  const tsSel = [...d3.group(sel, (r) => r.c).values()].map(docAgg);
+  const bajo = tsSel.filter((x) => x.p != null && x.p < 0.75).length;
+  $('#doc-take').textContent = a.p == null ? 'Todavía no hay datos de documentos para ' + periodo + '.'
+    : periodo.charAt(0).toUpperCase() + periodo.slice(1) + ', el ' + pc(a.p) + ' de las ventas en tienda tuvo documento válido y ' + fmt(a.g) + ' salieron con documento genérico. ' +
+      bajo + ' de ' + tsSel.length + ' tiendas están por debajo de 75%.' + (!iso && aPrev && aPrev.p != null ? ' El mes anterior cerró en ' + pc(aPrev.p) + '.' : '');
+  if (a.p == null) return;
+  // KPIs
+  const kp = $('#doc-kpis');
+  const card = (l, v, n, cls) => {
+    const d = document.createElement('div'); d.className = 'doc-k rg-card';
+    const s1 = document.createElement('span'); s1.className = 'l'; s1.textContent = l;
+    const s2 = document.createElement('span'); s2.className = 'v' + (cls ? ' ' + cls : ''); s2.textContent = v;
+    const s3 = document.createElement('span'); s3.className = 'n'; s3.textContent = n;
+    d.append(s1, s2, s3); kp.appendChild(d);
+  };
+  card('Tiendas con ventas', fmt(tsSel.length), fmt(tsSel.filter((x) => x.p >= 0.9).length) + ' en 90% o más');
+  card('Ventas en tienda', fmt(a.v), iso ? 'Solo ese día' : periodo.replace(/^del/, 'Del'));
+  const dif = (!iso && aPrev && aPrev.p != null) ? (a.p - aPrev.p) * 100 : null;
+  card(iso ? '% válido del día' : '% válido del mes', pc(a.p), dif == null ? fmt(a.ok) + ' ventas con documento válido'
+    : (dif >= 0 ? '+' : '−') + Math.abs(dif).toFixed(1) + ' pts vs ' + MESES_L[+pm.slice(5) - 1] + ' (' + pc(aPrev.p) + ')', 'c-' + docK(a.p));
+  card('Con documento genérico', fmt(a.g), pc(a.g / a.v) + ' de las ventas', a.g ? 'c-bad' : '');
+  card('Sin tipo o inválido', fmt(a.st + a.inv), pc((a.st + a.inv) / a.v) + ' de las ventas');
+
+  const barras = (el, data, lab, sel2, tipTit) => {
+    const h = 240, m = {t: 26, r: 10, b: 24, l: 40};
+    const {svg, w} = svgBase(el, h);
+    const y = d3.scaleLinear([0, 1], [h - m.b, m.t]);
+    const x = d3.scaleBand(data.map((d) => d.k), [m.l, w - m.r]).padding(0.22);
+    svg.append('g').selectAll('line').data([0, 0.25, 0.5, 0.75, 1]).join('line')
+      .attr('x1', m.l).attr('x2', w - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data([0, 0.25, 0.5, 0.75, 1]).join('text')
+      .attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => pc(d));
+    const pocos = data.length <= 12;
+    svg.append('g').selectAll('text').data(data.filter((d, i) => pocos || i === 0 || (+d.k) % 5 === 0)).join('text')
+      .attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', h - 6).attr('text-anchor', 'middle').text((d) => lab(d.k));
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (d) => x(d.k)).attr('width', x.bandwidth()).attr('y', (d) => y(d.p || 0)).attr('height', (d) => Math.max(0, y(0) - y(d.p || 0)))
+      .attr('rx', Math.min(4, x.bandwidth() / 2))
+      .style('fill', (d) => 'var(--color-' + docK(d.p) + ')').style('opacity', (d) => (sel2 != null && d.k !== sel2) ? 0.35 : 1);
+    if (pocos) svg.append('g').selectAll('text').data(data).join('text')
+      .attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', (d) => y(d.p || 0) - 6).attr('text-anchor', 'middle')
+      .style('fill', 'var(--color-fg)').style('font-weight', '600').text((d) => pc(d.p));
+    svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(0.9)).attr('y2', y(0.9))
+      .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4').attr('stroke-width', 1.5);
+    svg.append('text').attr('x', w - m.r).attr('y', y(0.9) - 5).attr('text-anchor', 'end')
+      .style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').style('stroke-width', '3px').text('Objetivo 90%');
+    const tt = tip(el);
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (d) => x(d.k) - 2).attr('width', x.bandwidth() + 4).attr('y', m.t).attr('height', h - m.b - m.t).attr('fill', 'transparent')
+      .on('mousemove', (event, d) => showTip(el, tt, event, tipTit(d.k), [pc(d.p) + ' con documento válido', fmt(d.v) + ' ventas · ' + fmt(d.g) + ' genéricas']))
+      .on('mouseleave', () => { tt.style.display = 'none'; });
+  };
+  // Mes a mes
+  const porMesAgg = B.meses.map((m) => Object.assign({k: m}, docAgg(B.porMes.filter((r) => r.m === m))));
+  $('#doc-mnote').textContent = '% de ventas con documento válido de cada mes' + (B.meses.length ? ' (' + mesLabel(B.meses[0]) + ' a ' + mesLabel(B.meses[B.meses.length - 1]) + ')' : '') + '. El mes elegido arriba va resaltado.';
+  barras($('#doc-mes'), porMesAgg, (k) => mesC(k), S.mes, (k) => mesLabel(k));
+  // Día a día
+  const delMesD = B.dF.filter((r) => r.d.slice(0, 7) === S.mes);
+  if (delMesD.length) {
+    const pd = [...d3.rollup(delMesD, docAgg, (r) => +r.d.slice(8)).entries()].map(([k, x]) => Object.assign({k}, x)).sort((p, q) => p.k - q.k);
+    $('#doc-dnote').textContent = '% válido de cada día de ' + mesL + '. Toca un día en el filtro de arriba para ver solo ese día.';
+    barras($('#doc-dia'), pd, (k) => k, S.dia || null, (k) => k + ' de ' + MESES[+S.mes.slice(5) - 1]);
+  } else $('#doc-dnote').textContent = 'El detalle diario se guarda para los dos últimos meses; para meses anteriores solo hay el total del mes.';
+
+  // Por zona / zonal, con meses en columnas
+  $('#doc-v-zona').setAttribute('aria-pressed', DOC.vista === 'zona');
+  $('#doc-v-zonal').setAttribute('aria-pressed', DOC.vista === 'zonal');
+  const otra = DOC.vista === 'zona' ? 'zonal' : 'zona';
+  const ult = B.meses.filter((m) => m <= S.mes).slice(-6);
+  $('#doc-gh').textContent = DOC.vista === 'zona' ? 'Por zona' : 'Por zonal';
+  $('#doc-gnote').textContent = 'Periodo: ' + periodo + '. A la derecha, el % válido de los últimos meses. De mayor a menor.';
+  const grp = [...d3.group(sel, (r) => r[DOC.vista]).entries()].map(([k, l]) => ({k, otro: [...new Set(l.map((r) => r[otra]))].join(', '), a: docAgg(l), n: new Set(l.map((r) => r.c)).size}))
+    .sort((p, q) => (q.a.p - p.a.p) || (q.a.v - p.a.v));
+  const pmG = d3.rollup(B.porMes, docAgg, (r) => r[DOC.vista], (r) => r.m);
+  const tg = $('#doc-zonas'), hg = document.createElement('thead'), hr = document.createElement('tr');
+  th(hr, DOC.vista === 'zona' ? 'Zona' : 'Zonal', '', 't'); th(hr, DOC.vista === 'zona' ? 'Zonal' : 'Zona', '', 't opt');
+  th(hr, 'Tiendas'); th(hr, 'Ventas'); th(hr, 'Genéricas'); th(hr, '% válidas');
+  for (const m of ult) th(hr, mesC(m), '', 'opt');
+  hg.appendChild(hr); tg.appendChild(hg);
+  const bg = document.createElement('tbody');
+  for (const g of grp) {
+    const tr = document.createElement('tr');
+    td(tr, g.k, 't'); td(tr, g.otro, 't opt'); td(tr, fmt(g.n)); td(tr, fmt(g.a.v)); td(tr, fmt(g.a.g)); docBar(tr, g.a.p);
+    for (const m of ult) { const x = (pmG.get(g.k) || new Map()).get(m); const c = td(tr, x && x.p != null ? pc(x.p) : '—', 'opt m'); if (x && x.p != null) c.classList.add('c-' + docK(x.p)); }
+    bg.appendChild(tr);
+  }
+  tg.appendChild(bg);
+
+  // Detalle por tienda
+  ['res', 'dia', 'mes'].forEach((k) => $('#doc-t-' + k).setAttribute('aria-pressed', DOC.tvista === k));
+  const q = DOC.q.trim().toLowerCase();
+  const pasaQ = (r) => !q || (r.c + ' ' + r.nombre + ' ' + r.zona + ' ' + r.zonal).toLowerCase().includes(q);
+  const tiendas = [...d3.group(sel, (r) => r.c).entries()].map(([c, l]) => Object.assign({c, nombre: l[0].nombre, zona: l[0].zona, zonal: l[0].zonal}, docAgg(l)))
+    .filter(pasaQ).sort((p, r) => (p.p - r.p) || (r.g - p.g));
+  const tt2 = $('#doc-tiendas');
+  tt2.classList.toggle('doc-mx', DOC.tvista !== 'res');
+  const h2 = document.createElement('thead'), r2 = document.createElement('tr');
+  const b2 = document.createElement('tbody');
+  const celdaP = (tr, x) => {
+    const c = document.createElement('td');
+    if (!x || !x.v) { c.className = 'e'; c.textContent = '·'; }
+    else { c.className = 'c-' + docK(x.p); c.textContent = Math.round(x.p * 100); c.title = fmt(x.v) + ' ventas · ' + fmt(x.g) + ' genéricas'; }
+    tr.appendChild(c);
+  };
+  const nombreTd = (tr, r) => { const c = td(tr, '', 't'); const cd = document.createElement('span'); cd.className = 'c'; cd.textContent = r.c; c.append(cd, document.createTextNode(r.nombre)); };
+  if (DOC.tvista === 'res') {
+    $('#doc-tnote').textContent = fmt(tiendas.length) + ' tiendas · ' + periodo + ' · primero las de menor % válido';
+    th(r2, 'Tienda', '', 't'); th(r2, 'Zona', '', 't'); th(r2, 'Zonal', '', 't opt');
+    th(r2, 'Ventas'); th(r2, 'Genéricas'); th(r2, 'Sin tipo / inválidas', '', 'opt'); th(r2, '% válidas');
+    for (const r of tiendas) {
+      const tr = document.createElement('tr');
+      nombreTd(tr, r); td(tr, r.zona, 't'); td(tr, r.zonal, 't opt'); td(tr, fmt(r.v)); td(tr, fmt(r.g)); td(tr, fmt(r.st + r.inv), 'opt'); docBar(tr, r.p);
+      b2.appendChild(tr);
+    }
+  } else {
+    const porDia = DOC.tvista === 'dia';
+    const cols = porDia ? diasMes : B.meses.filter((m) => m <= S.mes).slice(-12);
+    const fuente = porDia ? delMesD : B.porMes;
+    const keyOf = porDia ? (r) => +r.d.slice(8) : (r) => r.m;
+    const idx = d3.rollup(fuente, docAgg, (r) => r.c, keyOf);
+    const tot = d3.rollup(fuente, docAgg, keyOf);
+    $('#doc-tnote').textContent = porDia
+      ? (cols.length ? '% válido de cada tienda por día de ' + mesL + ' · pasa el mouse sobre un número para ver ventas y genéricas' : 'No hay detalle diario para ' + mesLabel(S.mes))
+      : '% válido de cada tienda por mes · pasa el mouse sobre un número para ver ventas y genéricas';
+    th(r2, 'Tienda');
+    for (const k of cols) th(r2, porDia ? String(k) : mesC(k));
+    th(r2, porDia ? 'Mes' : 'Periodo');
+    const filaTot = document.createElement('tr'); filaTot.className = 'tot';
+    td(filaTot, 'Total');
+    for (const k of cols) celdaP(filaTot, tot.get(k));
+    celdaP(filaTot, docAgg(porDia ? delMesD : sel));
+    b2.appendChild(filaTot);
+    for (const r of tiendas) {
+      const tr = document.createElement('tr');
+      nombreTd(tr, r);
+      const m = idx.get(r.c) || new Map();
+      for (const k of cols) celdaP(tr, m.get(k));
+      celdaP(tr, r);
+      b2.appendChild(tr);
+    }
+  }
+  h2.appendChild(r2); tt2.append(h2, b2);
+}
+function drawDocs() {
+  const hay = !!(DOCS && DOCS.filas && DOCS.filas.length);
+  if (!hay && enDoc()) { history.replaceState(null, '', location.pathname); }
+  $('#rg-root').dataset.view = hay && enDoc() ? 'doc' : 'ryg';
+  if (!hay) { drawDocCard(null); return; }
+  const B = docBase();
+  drawDocCard(B);
+  if (enDoc()) drawDocWorld(B);
+}
+$('#doc-v-zona').addEventListener('click', () => { DOC.vista = 'zona'; drawDocs(); });
+$('#doc-v-zonal').addEventListener('click', () => { DOC.vista = 'zonal'; drawDocs(); });
+['res', 'dia', 'mes'].forEach((k) => $('#doc-t-' + k).addEventListener('click', () => { DOC.tvista = k; drawDocs(); }));
+$('#doc-q').addEventListener('input', (e) => { DOC.q = e.target.value; drawDocs(); });
+$('#doc-back').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); drawDocs(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { drawDocs(); if (enDoc()) window.scrollTo(0, 0); });
+window.addEventListener('popstate', () => drawDocs());
+
 async function cargar() {
   const q = '?t=' + Date.now();
   const res = await Promise.all(FUENTES.map((id) => fetch('data/' + id + '.csv' + q, {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error(id); return r.text(); })));
   FUENTES.forEach((id, i) => { STORE[id] = d3.csvParse(res[i].trim()); });
   for (const [id, o] of CALCS) STORE[id] = o.fn(...o.inputs.map((i) => STORE[i]));
+  try {
+    const r = await fetch('data/documentos.json' + q, {cache: 'no-store'});
+    DOCS = r.ok ? await r.json() : null;
+  } catch (e) { DOCS = null; }
   try {
     const t = (await fetch('data/actualizado.txt' + q, {cache: 'no-store'}).then((r) => r.text())).trim();
     const d = new Date(t);
